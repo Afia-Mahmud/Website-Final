@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reviews — Object D’art</title>
+
+  <style>
+    :root{
+      --bg:#fbfaf7; --ink:#101010; --muted:#666; --card:#fff;
+      --line:rgba(0,0,0,.10); --shadow:0 12px 34px rgba(0,0,0,.07);
+      --radius:22px; --max:980px;
+    }
+    *{ box-sizing:border-box }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:var(--bg);
+      color:var(--ink);
+      padding:60px 20px;
+    }
+    a{ color:inherit; text-decoration:none }
+
+    .wrap{ max-width:var(--max); margin:0 auto; }
+
+    .top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:18px;
+    }
+    .brand{
+      letter-spacing:.18em; text-transform:uppercase;
+      font-weight:800; font-size:13px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:12px 14px;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .pill:hover{ background:rgba(0,0,0,.03) }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .kicker{
+      font-size:12px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    h1{
+      margin:10px 0 6px;
+      font-size:22px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:14px;
+      max-width:75ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+    @media(max-width:860px){ .grid{ grid-template-columns:1fr; } }
+
+    /* Review cards */
+    .review{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:#fff;
+    }
+    .reviewTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .name{
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:12px;
+      margin:0;
+    }
+    .meta{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .stars{
+      font-size:14px;
+      letter-spacing:.12em;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .text{
+      margin:12px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.85;
+      white-space:pre-line;
+    }
+
+    /* Form */
+    form{ margin-top:18px; }
+    label{ display:block; font-size:13px; color:var(--muted); margin-top:12px; }
+    input, textarea, select{
+      width:100%;
+      margin-top:8px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 12px;
+      outline:none;
+      background:#fff;
+      font-size:14px;
+      font-family:inherit;
+    }
+    textarea{ resize:vertical; min-height:120px; }
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media(max-width:520px){ .two{ grid-template-columns:1fr; } }
+
+    .btn{
+      width:100%;
+      border:0;
+      border-radius:999px;
+      padding:14px 16px;
+      background:var(--ink);
+      color:#fff;
+      cursor:pointer;
+      margin-top:14px;
+      font-size:14px;
+    }
+    .btn:hover{ opacity:.92 }
+    .btn[disabled]{ opacity:.6; cursor:not-allowed }
+
+    .success{
+      margin-top:12px;
+      display:none;
+      color:green;
+      font-size:14px;
+    }
+    .error{
+      margin-top:12px;
+      display:none;
+      color:#b00020;
+      font-size:14px;
+    }
+
+    /* Small note */
+    .note{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px dashed var(--line);
+      background:#fff;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">OBJECT D’ART</div>
+      <a class="pill" href="index.html">← Back to shop</a>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Customer feedback</div>
+      <h1>Reviews</h1>
+      <p class="sub">
+        Read what customers are saying, and leave your own review.
+        Your feedback helps us improve and choose better pieces.
+      </p>
+
+      <!-- Existing reviews (you can edit/add/remove) -->
+      <div class="grid" id="reviewsGrid"></div>
+
+      <div class="note">
+        ✅ After you submit a review, it will be sent to our email. We may display it on this page later.
+      </div>
+
+      <!-- Review Form (FormSubmit) -->
+      <form id="reviewForm">
+        <div class="kicker" style="margin-top:18px;">Leave a review</div>
+
+        <div class="two">
+          <label>Your name *
+            <input name="name" required placeholder="Your name" />
+          </label>
+
+          <label>Your phone (optional)
+            <input name="phone" placeholder="01XXXXXXXXX" inputmode="tel" />
+          </label>
+        </div>
+
+        <div class="two">
+          <label>Rating *
+            <select name="rating" required>
+              <option value="" selected disabled>Select rating</option>
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </label>
+
+          <label>Product (optional)
+            <input name="product" placeholder="e.g. Marquise Cluster Band" />
+          </label>
+        </div>
+
+        <label>Your review *
+          <textarea name="message" required placeholder="Write your review here..."></textarea>
+        </label>
+
+        <button class="btn" id="sendBtn" type="submit">Submit review</button>
+
+        <div class="success" id="successMsg">✅ Thank you! Your review has been sent.</div>
+        <div class="error" id="errorMsg">❌ Could not send. Please try again.</div>
+
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="New Review - Object D'art">
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1) Show some sample reviews on the page ======
+    const sampleReviews = [
+      { name:"Ayesha", stars:5, meta:"Dhaka • Ring", text:"Loved the quality! Looks very premium and matches everything." },
+      { name:"Nusrat", stars:5, meta:"Chattogram • Cuff", text:"Beautiful finish and quick delivery. Highly recommended." },
+      { name:"Sadia", stars:4, meta:"Sylhet • Ring", text:"Very nice and elegant. Packaging was also good." },
+      { name:"Tania", stars:5, meta:"Dhaka • Gift", text:"Bought as a gift — she loved it. Will order again!" },
+      { name:"Tamjid", stars:5, meta:"Dhaka • Gift", text:"Bought Gifts For my fiancee, Excellent quality and service. Will definitely recommend!" }
+    ];
+
+    function starText(n){
+      return "★★★★★☆☆☆☆☆".slice(5 - n, 10 - n); // simple way to show stars
+    }
+
+    const grid = document.getElementById("reviewsGrid");
+    grid.innerHTML = sampleReviews.map(r => `
+      <div class="review">
+        <div class="reviewTop">
+          <div>
+            <p class="name">${r.name}</p>
+            <p class="meta">${r.meta}</p>
+          </div>
+          <div class="stars" aria-label="${r.stars} stars">${starText(r.stars)}</div>
+        </div>
+        <p class="text">${r.text}</p>
+      </div>
+    `).join("");
+
+    // ====== 2) Submit a review via FormSubmit (AJAX) ======
+    const TO_EMAIL = "afiamahmud28@gmail.com";
+    const endpoint = `https://formsubmit.co/ajax/${TO_EMAIL}`;
+
+    const form = document.getElementById("reviewForm");
+    const successMsg = document.getElementById("successMsg");
+    const errorMsg = document.getElementById("errorMsg");
+    const btn = document.getElementById("sendBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      successMsg.style.display = "none";
+      errorMsg.style.display = "none";
+
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try{
+        const payload = Object.fromEntries(new FormData(form).entries());
+        // extra info in email
+        payload.page = "reviews.html";
+        payload.submitted_at = new Date().toISOString();
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if(!res.ok) throw new Error("send_failed");
+
+        form.reset();
+        successMsg.style.display = "block";
+      }catch(err){
+        errorMsg.style.display = "block";
+      }finally{
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    });
+  </script>
+</body>
+</html>

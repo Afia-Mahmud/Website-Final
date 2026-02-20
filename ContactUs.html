@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Object D’art</title>
+
+  <style>
+    body{
+      font-family:system-ui;
+      background:#fbfaf7;
+      margin:0;
+      padding:60px 20px;
+      color:#101010;
+    }
+
+    .wrap{
+      max-width:600px;
+      margin:auto;
+      background:#fff;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.06);
+      border:1px solid rgba(0,0,0,.08);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:20px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    p{
+      color:#666;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    label{
+      display:block;
+      margin-top:18px;
+      font-size:13px;
+      color:#666;
+    }
+
+    input, textarea{
+      width:100%;
+      margin-top:6px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,.15);
+      font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:120px;
+    }
+
+    button{
+      margin-top:20px;
+      width:100%;
+      padding:14px;
+      border-radius:999px;
+      border:0;
+      background:#101010;
+      color:#fff;
+      font-size:14px;
+      cursor:pointer;
+    }
+
+    button:hover{ opacity:.9; }
+    button[disabled]{ opacity:.6; cursor:not-allowed; }
+
+    .success{
+      margin-top:15px;
+      color:green;
+      font-size:14px;
+      display:none;
+    }
+    .error{
+      margin-top:15px;
+      color:#b00020;
+      font-size:14px;
+      display:none;
+    }
+
+    .emailBox{
+      margin-top:10px;
+      padding:10px;
+      background:rgba(0,0,0,.04);
+      border-radius:12px;
+      font-size:14px;
+    }
+
+    a.back{
+      display:inline-block;
+      margin-top:20px;
+      padding:10px 18px;
+      border:1px solid #ccc;
+      border-radius:999px;
+      text-decoration:none;
+      color:#000;
+      font-size:14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Contact Us</h1>
+    <p>If you have any complaints, please write below.</p>
+
+    <div class="emailBox">
+      📧 Our email: <strong>afiamahmud28@gmail.com</strong>
+    </div>
+
+    <!-- ✅ FormSubmit version (works without backend) -->
+    <form id="contactForm" method="POST">
+      <label>Your Name *</label>
+      <input type="text" name="name" required placeholder="Your name">
+
+      <label>Your Email *</label>
+      <input type="email" name="email" required placeholder="your@email.com">
+
+      <label>Your Complaint *</label>
+      <textarea name="message" required placeholder="Write your complaint here..."></textarea>
+
+      <button id="sendBtn" type="submit">Send Message</button>
+
+      <div class="success" id="successMsg">✅ Thank you! Your message has been sent.</div>
+      <div class="error" id="errorMsg">❌ Could not send. Please try again.</div>
+
+      <!-- FormSubmit options -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="New Complaint - Object D'art">
+    </form>
+
+    <a class="back" href="index.html">Back to Home</a>
+  </div>
+
+  <script>
+    // ✅ Put your email here
+    const TO_EMAIL = "afiamahmud28@gmail.com";
+    const endpoint = `https://formsubmit.co/ajax/${TO_EMAIL}`;
+
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+    const errorMsg = document.getElementById("errorMsg");
+    const btn = document.getElementById("sendBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      successMsg.style.display = "none";
+      errorMsg.style.display = "none";
+
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try{
+        const payload = Object.fromEntries(new FormData(form).entries());
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if(!res.ok) throw new Error("send_failed");
+
+        form.reset();
+        successMsg.style.display = "block";
+      }catch(err){
+        errorMsg.style.display = "block";
+      }finally{
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    });
+  </script>
+
+</body>
+</html>
